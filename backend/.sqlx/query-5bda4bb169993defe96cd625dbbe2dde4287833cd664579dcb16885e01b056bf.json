@@ -6,47 +6,101 @@
       {
         "ordinal": 0,
         "name": "account_id",
-        "type_info": "Uuid"
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "login_details",
+            "name": "account_id"
+          }
+        }
       },
       {
         "ordinal": 1,
         "name": "email",
-        "type_info": "Text"
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "login_details",
+            "name": "email"
+          }
+        }
       },
       {
         "ordinal": 2,
         "name": "password",
-        "type_info": "Text"
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "login_details",
+            "name": "password"
+          }
+        }
       },
       {
         "ordinal": 3,
         "name": "password_nonces",
-        "type_info": "Text"
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "login_details",
+            "name": "password_nonces"
+          }
+        }
       },
       {
         "ordinal": 4,
         "name": "created_at",
-        "type_info": "Timestamptz"
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "login_details",
+            "name": "created_at"
+          }
+        }
       },
       {
         "ordinal": 5,
         "name": "modified_at",
-        "type_info": "Timestamptz"
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "login_details",
+            "name": "modified_at"
+          }
+        }
       },
       {
         "ordinal": 6,
         "name": "activated_at",
-        "type_info": "Timestamptz"
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "login_details",
+            "name": "activated_at"
+          }
+        }
       },
       {
         "ordinal": 7,
         "name": "incorrect_password_count",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "login_details",
+            "name": "incorrect_password_count"
+          }
+        }
       },
       {
         "ordinal": 8,
         "name": "account_locked_until",
-        "type_info": "Timestamptz"
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "login_details",
+            "name": "account_locked_until"
+          }
+        }
       }
     ],
     "parameters": {
