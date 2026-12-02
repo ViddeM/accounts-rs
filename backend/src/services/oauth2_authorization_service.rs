@@ -41,7 +41,7 @@ const AUTH_TOKEN_LENGTH: usize = 48;
 
 const AUTHORIZATION_KEY_REDIS_PREFIX: &str = "authorization_codes";
 // 5 minutes
-const AUTHORIZATION_CODE_EXPIRATION_SECONDS: usize = 5 * 60;
+const AUTHORIZATION_CODE_EXPIRATION_SECONDS: u64 = 5 * 60;
 
 const ACCESS_TOKEN_LENGTH: usize = 128;
 pub const ACCESS_TOKEN_KEY_REDIS_PREFIX: &str = "access_tokens";
@@ -212,7 +212,7 @@ async fn generate_access_token(
         redis_pool,
         key,
         access_token.clone(),
-        time_until_expiration.num_seconds() as usize,
+        time_until_expiration.num_seconds() as u64,
     )
     .await
     .or(Err(Oauth2Error::CacheInsertion))?;

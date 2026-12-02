@@ -67,7 +67,7 @@ pub async fn redis_set<T>(
     redis_pool: &State<Pool<RedisConnectionManager>>,
     key: String,
     val: T,
-    expiration_seconds: usize,
+    expiration_seconds: u64,
 ) -> Result<(), RedisError>
 where
     T: Serialize,

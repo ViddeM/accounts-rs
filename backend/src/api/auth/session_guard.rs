@@ -180,7 +180,7 @@ pub async fn set_session(
         redis_pool,
         key,
         session,
-        time_until_expiration.num_seconds() as usize,
+        time_until_expiration.num_seconds() as u64,
     )
     .await
     .or(Err(SessionError::CacheInsertion))?;
