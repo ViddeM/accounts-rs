@@ -1,4 +1,4 @@
-use crate::api::auth::session_guard::{set_session, Session};
+use crate::api::auth::session_guard::{Session, set_session};
 use crate::db::DB;
 use crate::services::login_service::LoginError;
 use crate::services::{login_service, password_service};

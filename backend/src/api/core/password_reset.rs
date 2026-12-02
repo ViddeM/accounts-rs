@@ -1,10 +1,10 @@
 use std::collections::BTreeMap;
 
 use mobc_redis::RedisConnectionManager;
-use rocket::{form::Form, response::Redirect, Either, State};
+use rocket::{Either, State, form::Form, response::Redirect};
 use rocket_dyn_templates::Template;
-use sqlx::types::uuid::Uuid;
 use sqlx::Pool;
+use sqlx::types::uuid::Uuid;
 
 use crate::{
     db::DB,
@@ -78,10 +78,10 @@ pub async fn get_reset_password(
 ) -> Template {
     let mut data = get_default_password_page_data();
 
-    if let Some(state) = s {
-        if state == "1" {
-            data.insert(INFO_KEY, EMAIL_MIGHT_HAVE_BEEN_SENT.to_string());
-        }
+    if let Some(state) = s
+        && state == "1"
+    {
+        data.insert(INFO_KEY, EMAIL_MIGHT_HAVE_BEEN_SENT.to_string());
     }
 
     data.insert(EMAIL_KEY, email.unwrap_or_default());

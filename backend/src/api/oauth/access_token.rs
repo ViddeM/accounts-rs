@@ -1,14 +1,14 @@
 use std::str::from_utf8;
 
-use base64::{engine::general_purpose::STANDARD, Engine};
+use base64::{Engine, engine::general_purpose::STANDARD};
 use chrono::Utc;
 use mobc_redis::RedisConnectionManager;
 use rocket::{
+    Request, Response, State,
     form::Form,
     http::Status,
     request::{self, FromRequest},
     serde::json::Json,
-    Request, Response, State,
 };
 use serde::Serialize;
 use sqlx::Pool;

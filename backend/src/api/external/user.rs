@@ -1,5 +1,5 @@
-use rocket::http::Status;
 use rocket::State;
+use rocket::http::Status;
 use serde::Serialize;
 use sqlx::Pool;
 
@@ -34,7 +34,7 @@ pub async fn get_user_info(
     {
         Ok(user_info) => user_info,
         Err(UserInfoError::InvalidAccessToken) => {
-            return ResponseStatus::err(Status::BadRequest, ErrMsg::InvalidAccessToken)
+            return ResponseStatus::err(Status::BadRequest, ErrMsg::InvalidAccessToken);
         }
         Err(err) => {
             error!("Failed to get user info {}", err);

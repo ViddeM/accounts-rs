@@ -1,4 +1,4 @@
-use rocket::{serde::json::Json, State};
+use rocket::{State, serde::json::Json};
 use serde::{Deserialize, Serialize};
 
 use crate::{

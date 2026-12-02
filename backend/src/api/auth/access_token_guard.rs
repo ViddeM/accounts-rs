@@ -1,11 +1,11 @@
 use mobc_redis::RedisConnectionManager;
 use rocket::{
+    State,
     http::Status,
     request::{FromRequest, Outcome},
-    State,
 };
 
-use crate::services::oauth2_authorization_service::{AccessToken, ACCESS_TOKEN_KEY_REDIS_PREFIX};
+use crate::services::oauth2_authorization_service::{ACCESS_TOKEN_KEY_REDIS_PREFIX, AccessToken};
 use crate::{api::oauth::access_token::TOKEN_TYPE_BEARER, services::redis_service};
 
 #[derive(Debug)]

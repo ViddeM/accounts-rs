@@ -1,12 +1,12 @@
 use chrono::Utc;
 use mobc_redis::RedisConnectionManager;
 use rocket::State;
-use sqlx::types::uuid::Uuid;
 use sqlx::Pool;
+use sqlx::types::uuid::Uuid;
 
 use crate::{
     api::auth::session_guard,
-    db::{login_details_repository, new_transaction, reset_password_repository, DB},
+    db::{DB, login_details_repository, new_transaction, reset_password_repository},
     models::password_reset::PasswordReset,
     services::{email_service, email_service::EmailError, password_service},
     util::{accounts_error::AccountsError, config::Config, uuid::uuid_from_sqlx},

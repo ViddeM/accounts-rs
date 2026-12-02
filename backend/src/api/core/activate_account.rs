@@ -3,8 +3,8 @@ use crate::services::activate_account_service;
 use crate::services::activate_account_service::ActivateAccountError;
 use rocket::State;
 use rocket_dyn_templates::Template;
-use sqlx::types::uuid::Uuid;
 use sqlx::Pool;
+use sqlx::types::uuid::Uuid;
 use std::collections::BTreeMap;
 
 const ACTIVATE_ACCOUNT_TEMPLATE_NAME: &str = "activate-account";

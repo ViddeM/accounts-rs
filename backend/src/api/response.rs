@@ -1,10 +1,10 @@
 use std::collections::HashMap;
 use std::fmt::{Display, Formatter};
 
+use rocket::Request;
 use rocket::http::Status;
 use rocket::response::{Responder, Response};
 use rocket::serde::Serialize;
-use rocket::Request;
 use serde_json::json;
 
 #[derive(Clone)]

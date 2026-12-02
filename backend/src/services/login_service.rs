@@ -3,7 +3,7 @@ use rocket::State;
 use sqlx::Pool;
 
 use crate::{
-    db::{login_details_repository, new_transaction, DB},
+    db::{DB, login_details_repository, new_transaction},
     models::login_details::LoginDetails,
     util::{accounts_error::AccountsError, config::Config},
 };
@@ -71,10 +71,10 @@ pub async fn validate_login(
     }
 
     let now = Utc::now();
-    if let Some(locked_until) = login_details.account_locked_until {
-        if locked_until > now {
-            return Err(LoginError::AccountLocked);
-        }
+    if let Some(locked_until) = login_details.account_locked_until
+        && locked_until > now
+    {
+        return Err(LoginError::AccountLocked);
     }
 
     // If we reach here, we now accept the user as authorized with the account

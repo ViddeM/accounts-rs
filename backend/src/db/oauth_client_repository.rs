@@ -1,4 +1,4 @@
-use sqlx::{types::Uuid, Transaction};
+use sqlx::{Transaction, types::Uuid};
 
 use crate::{models::oauth_client::OauthClient, util::accounts_error::AccountsResult};
 

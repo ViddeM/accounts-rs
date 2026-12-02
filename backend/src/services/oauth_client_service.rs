@@ -1,9 +1,9 @@
-use rand::{distr::Alphanumeric, RngExt};
+use rand::{RngExt, distr::Alphanumeric};
 use rocket::State;
 use sqlx::types::Uuid;
 
 use crate::{
-    db::{new_transaction, oauth_client_repository, DB},
+    db::{DB, new_transaction, oauth_client_repository},
     models::oauth_client::OauthClient,
     util::accounts_error::AccountsError,
 };

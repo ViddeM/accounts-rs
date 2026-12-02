@@ -15,13 +15,13 @@ use api::frontend::site_routes;
 use api::oauth::oauth_routes;
 use api::openid::openid_routes;
 use api::response::{ErrMsg, ResponseStatus};
-use eyre::{eyre, WrapErr};
+use eyre::{WrapErr, eyre};
 use rocket::http::Status;
 use rocket::response::Responder;
-use rocket::{fs::FileServer, Request};
+use rocket::{Request, fs::FileServer};
 use rocket_dyn_templates::Template;
-use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
 use sqlx::ConnectOptions;
+use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
 use tokio::task;
 
 use crate::util::config::Config;
@@ -34,8 +34,8 @@ pub mod services;
 pub mod util;
 
 use mobc::Pool;
-use mobc_redis::redis;
 use mobc_redis::RedisConnectionManager;
+use mobc_redis::redis;
 
 const MAX_REDIS_CONNECTIONS: u64 = 20;
 

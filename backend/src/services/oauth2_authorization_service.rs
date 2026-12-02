@@ -1,13 +1,13 @@
 use chrono::{DateTime, Duration, Utc};
 use mobc_redis::RedisConnectionManager;
-use rand::{distr::Alphanumeric, RngExt};
+use rand::{RngExt, distr::Alphanumeric};
 use rocket::State;
 use serde::{Deserialize, Serialize};
 use sqlx::Pool;
 use uuid::Uuid;
 
 use crate::{
-    db::{new_transaction, oauth_client_repository, DB},
+    db::{DB, new_transaction, oauth_client_repository},
     util::accounts_error::AccountsError,
 };
 

@@ -1,8 +1,8 @@
 use mobc_redis::RedisConnectionManager;
-use rocket::{http::CookieJar, response::Redirect, State};
+use rocket::{State, http::CookieJar, response::Redirect};
 
 use crate::{
-    api::auth::session_guard::{delete_session_cookie, Session},
+    api::auth::session_guard::{Session, delete_session_cookie},
     services::redis_service,
 };
 

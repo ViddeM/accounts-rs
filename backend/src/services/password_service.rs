@@ -1,8 +1,8 @@
 use crate::util::config::Config;
 use aes_gcm::aead::Aead;
 use aes_gcm::{Error, Nonce};
-use argon2::password_hash::rand_core::OsRng;
 use argon2::password_hash::SaltString;
+use argon2::password_hash::rand_core::OsRng;
 use argon2::{PasswordHash, PasswordHasher, PasswordVerifier};
 use std::fmt::Write;
 use std::num::ParseIntError;

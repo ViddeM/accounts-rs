@@ -1,4 +1,4 @@
-use rocket::{serde::json::Json, State};
+use rocket::{State, serde::json::Json};
 use serde::Serialize;
 use sqlx::Pool;
 
@@ -32,7 +32,7 @@ pub async fn get_userinfo(
     {
         Ok(user_info) => user_info,
         Err(UserInfoError::InvalidAccessToken) => {
-            return UserinfoResponse::Unauthorized("Invalid access token".to_string())
+            return UserinfoResponse::Unauthorized("Invalid access token".to_string());
         }
         Err(err) => {
             error!("Failed to get user info {}", err);

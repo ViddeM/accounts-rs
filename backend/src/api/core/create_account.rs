@@ -76,10 +76,10 @@ pub async fn create_account(
     {
         match e {
             CreateAccountError::Internal | CreateAccountError::EmailError(_) => {
-                return create_account_error(&mut data, ERR_INTERNAL)
+                return create_account_error(&mut data, ERR_INTERNAL);
             }
             CreateAccountError::EmailNotWhitelisted => {
-                return create_account_error(&mut data, ERR_INTERNAL)
+                return create_account_error(&mut data, ERR_INTERNAL);
             }
             CreateAccountError::EmailInUse => {
                 data.insert(INFO_KEY, INFO_EMAIL_HAS_BEEN_SENT.to_string());

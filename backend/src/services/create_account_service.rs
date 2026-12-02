@@ -1,7 +1,7 @@
 use crate::api::core::activate_account::rocket_uri_macro_get_activate_account;
+use crate::db::{DB, new_transaction};
 use crate::db::{account_repository, whitelist_repository};
 use crate::db::{activation_code_repository, login_details_repository};
-use crate::db::{new_transaction, DB};
 use crate::models::activation_code::ActivationCode;
 use crate::models::login_details::LoginDetails;
 use crate::services::email_service::EmailError;

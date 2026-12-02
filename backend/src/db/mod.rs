@@ -31,11 +31,11 @@ VALUES                    ($1)
     {
         Ok(_) => Ok(()),
         Err(sqlx::Error::Database(err)) => {
-            if let Some(code) = err.code() {
-                if code == DB_ERR_VIOLATE_UNIQUE {
-                    // The 'local' login provider already exists
-                    return Ok(());
-                }
+            if let Some(code) = err.code()
+                && code == DB_ERR_VIOLATE_UNIQUE
+            {
+                // The 'local' login provider already exists
+                return Ok(());
             }
             Err(AccountsError::SqlxError(sqlx::Error::Database(err)))
         }

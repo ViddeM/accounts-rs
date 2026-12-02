@@ -1,6 +1,6 @@
 use crate::util::config::Config;
-use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
 use chrono::{Duration, Utc};
 use jwt::{PKeyWithDigest, SignWithKey};
 use openssl::hash::MessageDigest;

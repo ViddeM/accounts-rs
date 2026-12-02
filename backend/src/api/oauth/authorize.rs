@@ -1,5 +1,5 @@
 use mobc_redis::RedisConnectionManager;
-use rocket::{http::Status, response::Redirect, State};
+use rocket::{State, http::Status, response::Redirect};
 use sqlx::Pool;
 
 use crate::{
@@ -78,7 +78,7 @@ pub async fn get_authorization(
             return Err(ResponseStatus::err(
                 Status::BadRequest,
                 ErrMsg::InvalidRedirectUri,
-            ))
+            ));
         }
         Err(err) => {
             panic!("An oauth2 error occurred, err: {err}");

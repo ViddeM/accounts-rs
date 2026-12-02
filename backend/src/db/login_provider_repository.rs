@@ -1,5 +1,5 @@
 use crate::db::DB;
-use crate::models::login_provider::{LoginProvider, LOCAL_LOGIN_PROVIDER};
+use crate::models::login_provider::{LOCAL_LOGIN_PROVIDER, LoginProvider};
 use crate::util::accounts_error::AccountsResult;
 use sqlx::Transaction;
 

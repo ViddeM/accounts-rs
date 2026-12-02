@@ -1,10 +1,10 @@
 use crate::db::{
-    account_repository, activation_code_repository, login_details_repository, new_transaction,
-    reset_password_repository, DB,
+    DB, account_repository, activation_code_repository, login_details_repository, new_transaction,
+    reset_password_repository,
 };
 use crate::util::accounts_error::AccountsResult;
-use sqlx::types::uuid::Uuid;
 use sqlx::Pool;
+use sqlx::types::uuid::Uuid;
 use std::time::Duration;
 use tokio::time;
 

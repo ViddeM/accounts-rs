@@ -1,6 +1,6 @@
 use mobc::Pool;
-use mobc_redis::{redis::AsyncCommands, RedisConnectionManager};
-use rocket::{serde::DeserializeOwned, State};
+use mobc_redis::{RedisConnectionManager, redis::AsyncCommands};
+use rocket::{State, serde::DeserializeOwned};
 use serde::Serialize;
 
 #[derive(Debug, thiserror::Error)]

@@ -2,7 +2,7 @@ use rocket::State;
 use sqlx::Pool;
 
 use crate::{
-    db::{account_repository, new_transaction, DB},
+    db::{DB, account_repository, new_transaction},
     models::account::Account,
     util::accounts_error::AccountsError,
 };

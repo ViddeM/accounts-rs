@@ -1,12 +1,12 @@
 use chrono::{DateTime, Duration, Utc};
 use mobc::Pool;
-use mobc_redis::redis::AsyncCommands;
 use mobc_redis::RedisConnectionManager;
-use rand::distr::Alphanumeric;
+use mobc_redis::redis::AsyncCommands;
 use rand::RngExt;
+use rand::distr::Alphanumeric;
+use rocket::State;
 use rocket::http::{Cookie, CookieJar, SameSite, Status};
 use rocket::request::{FromRequest, Request};
-use rocket::State;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 

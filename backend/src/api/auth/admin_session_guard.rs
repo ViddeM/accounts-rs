@@ -1,7 +1,7 @@
-use rocket::{http::Status, request::FromRequest, request::Outcome, State};
+use rocket::{State, http::Status, request::FromRequest, request::Outcome};
 
 use crate::{
-    db::{account_repository, new_transaction, DB},
+    db::{DB, account_repository, new_transaction},
     models::account::Account,
     util::uuid::uuid_to_sqlx,
 };
