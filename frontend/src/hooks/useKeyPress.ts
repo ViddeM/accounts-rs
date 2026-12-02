@@ -16,7 +16,7 @@ export function useKeyPress(targetKey: string) {
         }
       }
     },
-    [targetKey]
+    [targetKey],
   );
 
   // Add event listeners

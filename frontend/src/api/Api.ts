@@ -21,7 +21,7 @@ axios.interceptors.request.use(
   (error) => {
     // Do something with request error
     return Promise.reject(error);
-  }
+  },
 );
 
 interface RawApiResponse<ResponseData> {
@@ -36,7 +36,7 @@ export const Api = {
     },
     postLogout: () => {
       return handleResponse(
-        axios.post<RawApiResponse<void>>("/core/logout", {})
+        axios.post<RawApiResponse<void>>("/core/logout", {}),
       );
     },
   },
@@ -53,12 +53,12 @@ export const Api = {
       return handleResponse(
         axios.post<RawApiResponse<{}>>("/site/whitelist", {
           email: email,
-        })
+        }),
       );
     },
     removeFromWhitelist: (email: string) => {
       return handleResponse(
-        axios.delete<RawApiResponse<{}>>(`/site/whitelist/${email}`)
+        axios.delete<RawApiResponse<{}>>(`/site/whitelist/${email}`),
       );
     },
   },
@@ -66,7 +66,7 @@ export const Api = {
     getAll: (cookie?: string) => {
       return get<{ oauthClients: OauthClient[] }>(
         "/site/oauth_clients",
-        cookie
+        cookie,
       );
     },
     create: (clientName: string, redirectUri: string) => {
@@ -74,12 +74,12 @@ export const Api = {
         axios.post<RawApiResponse<NewOAuthClient>>("/site/oauth_clients", {
           clientName: clientName,
           redirectUri: redirectUri,
-        })
+        }),
       );
     },
     remove: (id: string) => {
       return handleResponse(
-        axios.delete<RawApiResponse<{}>>(`/site/oauth_clients/${id}`)
+        axios.delete<RawApiResponse<{}>>(`/site/oauth_clients/${id}`),
       );
     },
   },
@@ -90,7 +90,7 @@ function get<T>(endpoint: string, cookie?: string): Promise<ApiResponse<T>> {
     axios.get<RawApiResponse<T>>(endpoint, {
       headers: cookie ? { cookie: cookie } : undefined,
       withCredentials: true,
-    })
+    }),
   );
 }
 
@@ -103,7 +103,7 @@ export interface ApiResponse<T> {
 }
 
 function handleResponse<T>(
-  response: Promise<AxiosResponse<RawApiResponse<T>, any>>
+  response: Promise<AxiosResponse<RawApiResponse<T>, any>>,
 ): Promise<ApiResponse<T>> {
   return response
     .then((res) => {

@@ -114,7 +114,7 @@ export function trapTabKey(e: KeyboardEvent) {
     focusableNodes[0].focus();
   } else {
     const focusedItemIndex = focusableNodes.indexOf(
-      document.activeElement as HTMLElement
+      document.activeElement as HTMLElement,
     );
 
     if (e.shiftKey && focusedItemIndex === 0) {

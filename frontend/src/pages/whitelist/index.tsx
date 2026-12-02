@@ -103,22 +103,25 @@ const Whitelist = ({ error, whitelist }: WhitelistProps) => {
 
 function onDelete(email: string, router: NextRouter) {
   let doRemove = confirm(
-    "Are you sure you want to remove this email from the whitelist?"
+    "Are you sure you want to remove this email from the whitelist?",
   );
   if (doRemove) {
-    Api.whitelist.removeFromWhitelist(email).then(() => {
-      alert("Email deleted from whitelist successfully");
-      router.reload();
-    }).catch(err => {
-      alert("Failed to delete email from whitelist!");
-      console.error("Err: ", err);
-    })
+    Api.whitelist
+      .removeFromWhitelist(email)
+      .then(() => {
+        alert("Email deleted from whitelist successfully");
+        router.reload();
+      })
+      .catch((err) => {
+        alert("Failed to delete email from whitelist!");
+        console.error("Err: ", err);
+      });
   }
 }
 
 export const getServerSideProps: GetServerSideProps = async (ctx) => {
   let response = await Api.whitelist.getAll(
-    ctx?.req?.headers?.cookie ?? undefined
+    ctx?.req?.headers?.cookie ?? undefined,
   );
   if (response.isError) {
     console.error("Failed to get whitelist", response.error);

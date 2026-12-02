@@ -38,7 +38,7 @@ function MyApp({
   }
 
   const [modalProps, setModalProps] = useState<ModalProps | undefined>(
-    undefined
+    undefined,
   );
 
   return (
@@ -107,7 +107,7 @@ MyApp.getInitialProps = async (appContext: AppContext) => {
 // TODO: Move this to Modal.tsx
 function handleOpenModalProps(
   props: ModalProps,
-  setModalProps: (modalProps: ModalProps | undefined) => void
+  setModalProps: (modalProps: ModalProps | undefined) => void,
 ): ModalProps {
   document.body.style.overflow = "hidden";
 
