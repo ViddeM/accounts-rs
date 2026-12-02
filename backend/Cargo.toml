@@ -31,7 +31,7 @@ tokio = "1.35"
 jwt = { version = "0.16", features = ["openssl"] }
 openssl = { version = "0.10", features = ["vendored"] }
 chrono = { version = "0.4", features = ["serde"] }
-reqwest = { version = "0.11", features = ["json"] }
+reqwest = { version = "0.13", features = ["json", "form", "query"] }
 base64 = "0.23"
 mobc-redis = "0.9"
 mobc = "0.9"
