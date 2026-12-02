@@ -1,4 +1,4 @@
-use rand::{distributions::Alphanumeric, thread_rng, Rng};
+use rand::{distr::Alphanumeric, RngExt};
 use rocket::State;
 use sqlx::types::Uuid;
 
@@ -66,13 +66,13 @@ pub async fn create_oauth_client(
         }
     };
 
-    let client_id: String = thread_rng()
+    let client_id: String = rand::rng()
         .sample_iter(&Alphanumeric)
         .take(CLIENT_ID_LENGTH)
         .map(char::from)
         .collect();
 
-    let client_secret: String = thread_rng()
+    let client_secret: String = rand::rng()
         .sample_iter(&Alphanumeric)
         .take(CLIENT_SECRET_LENGTH)
         .map(char::from)

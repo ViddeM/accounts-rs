@@ -1,6 +1,6 @@
 use chrono::{DateTime, Duration, Utc};
 use mobc_redis::RedisConnectionManager;
-use rand::{distributions::Alphanumeric, thread_rng, Rng};
+use rand::{distr::Alphanumeric, RngExt};
 use rocket::State;
 use serde::{Deserialize, Serialize};
 use sqlx::Pool;
@@ -77,7 +77,7 @@ pub async fn get_auth_token(
         return Err(Oauth2Error::InvalidRedirectUri);
     }
 
-    let code: String = thread_rng()
+    let code: String = rand::rng()
         .sample_iter(&Alphanumeric)
         .take(AUTH_TOKEN_LENGTH)
         .map(char::from)
@@ -186,7 +186,7 @@ async fn generate_access_token(
     client_id: String,
     account_id: Uuid,
 ) -> Result<AccessToken, Oauth2Error> {
-    let access_token: String = thread_rng()
+    let access_token: String = rand::rng()
         .sample_iter(&Alphanumeric)
         .take(ACCESS_TOKEN_LENGTH)
         .map(char::from)

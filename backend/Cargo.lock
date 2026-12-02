@@ -19,7 +19,7 @@ dependencies = [
  "mobc",
  "mobc-redis",
  "openssl",
- "rand 0.8.5",
+ "rand 0.10.4",
  "reqwest",
  "rocket",
  "rocket_dyn_templates",

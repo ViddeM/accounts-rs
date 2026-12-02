@@ -2,8 +2,8 @@ use chrono::{DateTime, Duration, Utc};
 use mobc::Pool;
 use mobc_redis::redis::AsyncCommands;
 use mobc_redis::RedisConnectionManager;
-use rand::distributions::Alphanumeric;
-use rand::{thread_rng, Rng};
+use rand::distr::Alphanumeric;
+use rand::RngExt;
 use rocket::http::{Cookie, CookieJar, SameSite, Status};
 use rocket::request::{FromRequest, Request};
 use rocket::State;
@@ -157,7 +157,7 @@ pub async fn set_session(
     login_details: &LoginDetails,
     cookies: &CookieJar<'_>,
 ) -> Result<(), SessionError> {
-    let session_id: String = thread_rng()
+    let session_id: String = rand::rng()
         .sample_iter(&Alphanumeric)
         .take(SESSION_ID_LENGTH)
         .map(char::from)
