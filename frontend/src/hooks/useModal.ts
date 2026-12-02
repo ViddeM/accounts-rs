@@ -7,7 +7,6 @@ export interface ModalContext {
 
 export const ModalContext = React.createContext<ModalContext>({
   openModal: () => {
-    // eslint-disable-next-line no-console
     console.error("Modal has not been properly initialized");
   },
 });
